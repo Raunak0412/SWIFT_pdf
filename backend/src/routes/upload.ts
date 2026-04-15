@@ -1,35 +1,50 @@
 import { Router } from 'express';
 import multer from 'multer';
-import { v4 as uuidv4 } from 'uuid';
-import path from 'path';
+import { CHUNK_SIZE_BYTES, MAX_FILE_SIZE_BYTES } from '../config';
+import { saveDirectUpload, saveUploadChunk } from '../services/storage';
 
 const router = Router();
 
-// For chunked uploads or direct uploads, we'll store in memory for now
-// In production, we'll stream this to R2 or a temporary disk store
-const storage = multer.memoryStorage();
-const upload = multer({ 
-  storage,
-  limits: { fileSize: 50 * 1024 * 1024 } // 50MB max file size
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: MAX_FILE_SIZE_BYTES },
 });
 
-router.post('/', upload.single('file'), (req, res) => {
+router.post('/', upload.single('file'), async (req, res) => {
   if (!req.file) {
     return res.status(400).json({ error: 'No file uploaded' });
   }
 
-  // Generate a unique ID simulating R2 upload/temp file reference
-  const jobId = uuidv4();
-  
-  // Here we would typically save the file into Cloudflare R2 bucket
-  // `Storage.put(jobId, req.file.buffer)`
-  
-  console.log(`[Upload] File received: ${req.file.originalname} (${req.file.size} bytes) -> JobID: ${jobId}`);
+  const chunkIndex = req.body.chunkIndex;
+  const totalChunks = req.body.totalChunks;
+  const uploadId = req.body.uploadId;
+  const originalName = req.body.originalName || req.file.originalname;
 
+  if (chunkIndex !== undefined && totalChunks !== undefined) {
+    const result = await saveUploadChunk({
+      file: req.file,
+      uploadId,
+      chunkIndex: Number(chunkIndex),
+      totalChunks: Number(totalChunks),
+      originalName,
+      mimeType: req.file.mimetype,
+    });
+
+    return res.json({
+      success: true,
+      uploadId: result.uploadId,
+      chunkSize: CHUNK_SIZE_BYTES,
+      completed: result.completed,
+      filename: originalName,
+    });
+  }
+
+  const record = await saveDirectUpload(req.file);
   return res.json({
     success: true,
-    jobId,
-    filename: req.file.originalname,
+    uploadId: record.uploadId,
+    filename: record.originalName,
+    size: record.size,
   });
 });
 
