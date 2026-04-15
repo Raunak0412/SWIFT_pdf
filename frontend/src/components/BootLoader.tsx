@@ -29,20 +29,19 @@ export default function BootLoader({ children }: { children: React.ReactNode }) 
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="relative flex flex-col items-center"
             >
-              {/* Spinning blurred background gradient for Godly effect */}
               <motion.div 
                 animate={{ rotate: 360 }}
                 transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-0 -z-10 w-32 h-32 blur-[60px] opacity-60 bg-gradient-to-tr from-primary via-action to-secondary rounded-full"
+                className="absolute inset-0 -z-10 w-32 h-32 blur-[60px] opacity-70 bg-gradient-to-tr from-primary via-secondary to-action rounded-full"
               />
-              <h1 className="text-6xl font-display font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
-                Swift
+              <h1 className="text-5xl font-display font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
+                SwiftPDF
               </h1>
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: "100%" }}
                 transition={{ delay: 0.2, duration: 1.2, ease: "easeInOut" }}
-                className="h-[2px] bg-gradient-to-r from-transparent via-action to-transparent mt-2"
+                className="mt-2 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent"
               />
             </motion.div>
           </motion.div>

@@ -1,22 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0A0814;
-  --color-surface: rgba(255, 255, 255, 0.07);
-  --color-primary: #7C3AED;
-  --color-secondary: #06B6D4;
-  --color-action: #EC4899;
-  --color-amber: #F59E0B;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-primary: #2563eb;
+  --color-secondary: #0ea5e9;
+  --color-action: #ea580c;
+  --color-amber: #f59e0b;
   --color-success: #10B981;
-  --color-textPrimary: #F0EEFF;
-  --color-textSecondary: #B8B0D8;
+  --color-textPrimary: #0f172a;
+  --color-textSecondary: #64748b;
+  --color-border: #e2e8f0;
 
-  --font-sans: 'Inter', sans-serif;
-  --font-display: 'Syne', sans-serif;
+  --font-sans: 'Manrope', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --blur-surface: 18px;
+  --blur-surface: 8px;
+  --shadow-soft: 0 10px 26px -18px rgba(15, 23, 42, 0.35);
+  --shadow-medium: 0 14px 34px -18px rgba(15, 23, 42, 0.4);
 }
 
 @layer base {
@@ -26,6 +29,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overscroll-behavior-y: none;
+    min-height: 100dvh;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -34,15 +38,31 @@
 }
 
 @utility glass-panel {
-  background-color: var(--color-surface);
+  background-color: color-mix(in srgb, var(--color-surface) 86%, transparent);
   backdrop-filter: blur(var(--blur-surface));
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
 }
 
 @utility glass-card {
-  background-color: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
+  background-color: var(--color-surface);
+  backdrop-filter: blur(var(--blur-surface));
   border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-medium {
+  box-shadow: var(--shadow-medium);
+}
+
+@utility hero-shell {
+  background-image:
+    radial-gradient(100% 100% at 12% 0%, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0) 60%),
+    radial-gradient(85% 85% at 85% 12%, rgba(14, 165, 233, 0.12) 0%, rgba(14, 165, 233, 0) 65%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
 }

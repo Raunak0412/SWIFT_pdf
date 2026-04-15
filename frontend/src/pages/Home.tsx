@@ -1,151 +1,171 @@
 import { Link } from 'react-router-dom';
-import { 
-  FileImage, Combine, SplitSquareHorizontal, FileArchive, 
-  Settings2, Focus, Scissors, Lock, Type
+import {
+  ArrowRight,
+  Check,
+  Combine,
+  FileArchive,
+  FileImage,
+  FileSpreadsheet,
+  FileText,
+  Focus,
+  Globe,
+  Lock,
+  Scissors,
+  Settings2,
+  Type,
+  UploadCloud,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const topTools = [
-  { id: 'image-to-pdf', name: 'Image to PDF', icon: FileImage, color: 'text-action', bg: 'bg-action/10' },
-  { id: 'merge', name: 'Merge PDF', icon: Combine, color: 'text-primary', bg: 'bg-primary/10' },
-  { id: 'split', name: 'Split PDF', icon: SplitSquareHorizontal, color: 'text-secondary', bg: 'bg-secondary/10' },
-  { id: 'compress', name: 'Compress PDF', icon: FileArchive, color: 'text-amber', bg: 'bg-amber/10' },
+  { id: 'image-to-pdf', name: 'Image to PDF', icon: FileImage, tint: 'bg-blue-50 text-primary' },
+  { id: 'merge', name: 'Merge PDF', icon: Combine, tint: 'bg-sky-50 text-sky-600' },
+  { id: 'split', name: 'Split PDF', icon: Scissors, tint: 'bg-emerald-50 text-success' },
+  { id: 'compress', name: 'Compress PDF', icon: FileArchive, tint: 'bg-amber-50 text-action' },
 ];
 
-const secondaryTools = [
-  { id: 'rotate', name: 'Rotate', icon: Settings2, color: 'text-primary' },
-  { id: 'scan', name: 'Scan PDF', icon: Focus, color: 'text-secondary' },
-  { id: 'extract', name: 'Extract Text', icon: Type, color: 'text-amber' },
-  { id: 'delete-pages', name: 'Delete Pages', icon: Scissors, color: 'text-action' },
-  { id: 'protect', name: 'Protect', icon: Lock, color: 'text-success' },
+const moreTools = [
+  { id: 'pdf-to-image', name: 'PDF to Image', icon: FileImage, inputMode: 'Files only', accepted: 'PDF only' },
+  { id: 'pdf-to-word', name: 'PDF to Word', icon: FileText, inputMode: 'Files only', accepted: 'PDF only' },
+  { id: 'office-to-pdf', name: 'Office to PDF', icon: FileText, inputMode: 'Files only', accepted: 'DOC, DOCX, PPT, PPTX, XLS, XLSX' },
+  { id: 'pdf-to-excel', name: 'PDF to Excel', icon: FileSpreadsheet, inputMode: 'Files only', accepted: 'PDF only' },
+  { id: 'html-to-pdf', name: 'HTML to PDF', icon: Globe, inputMode: 'URL/HTML', accepted: 'URL, HTML, HTM' },
+  { id: 'rotate', name: 'Rotate Pages', icon: Settings2, inputMode: 'Files only', accepted: 'PDF only' },
+  { id: 'scan', name: 'Scan PDF', icon: Focus, inputMode: 'Files + Camera', accepted: 'PDF, JPG, PNG, HEIC, WebP' },
+  { id: 'extract', name: 'Extract Text', icon: Type, inputMode: 'Files + Camera', accepted: 'PDF, JPG, PNG, HEIC, WebP' },
+  { id: 'delete-pages', name: 'Delete Pages', icon: Scissors, inputMode: 'Files only', accepted: 'PDF only' },
+  { id: 'protect', name: 'Protect PDF', icon: Lock, inputMode: 'Files only', accepted: 'PDF only' },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.2 }
-  }
-};
+const useCases = [
+  { title: 'Submit notes fast', description: 'Camera scan to PDF, then share on WhatsApp in under a minute.', toolId: 'scan' },
+  { title: 'Send contracts quickly', description: 'Merge + compress + email from your phone with one clean flow.', toolId: 'merge' },
+  { title: 'Clean office reports', description: 'Delete blank pages and reorder before forwarding to colleagues.', toolId: 'delete-pages' },
+];
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: { type: "spring" as const, stiffness: 100, damping: 15 }
-  }
-};
+const trustPoints = ['No login for basic use', 'Files auto-delete in 1 hour', 'Upload up to 50MB'];
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-10 pb-24 overflow-x-hidden pt-12 md:pt-24 px-4 min-h-screen relative">
-      
-      {/* Background Decorator Blobs specific to Home Hero */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 pointer-events-none z-0">
-        <motion.div 
-          animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-10 left-1/4 w-64 h-64 bg-primary/30 rounded-full blur-[100px]"
-        />
-        <motion.div 
-          animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.4, 0.3] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute top-10 right-1/4 w-64 h-64 bg-secondary/20 rounded-full blur-[100px]"
-        />
-      </div>
-
-      <motion.header 
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="text-center z-10 space-y-6"
-      >
-        <h1 className="font-display font-bold text-5xl md:text-7xl tracking-tighter">
-          All your PDF tools, <br className="hidden md:block"/>
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-action to-secondary inline-block">
-            in three taps or less.
+    <div className="relative min-h-screen overflow-x-hidden px-1 pt-6 pb-24 md:px-4 md:pt-10">
+      <section className="hero-shell relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-6 shadow-soft md:p-12">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="relative z-10 max-w-3xl space-y-6"
+        >
+          <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+            SwiftPDF Document Studio
           </span>
-        </h1>
-        <p className="text-textSecondary md:text-lg max-w-xl mx-auto font-medium">
-          The fastest, free, mobile-first PDF converter and editor. No installation needed.
-        </p>
-      </motion.header>
+          <h1 className="font-display text-4xl font-bold leading-tight tracking-tight text-textPrimary md:text-6xl">
+            Fast mobile PDF tools for
+            <span className="bg-gradient-to-r from-primary to-action bg-clip-text text-transparent"> students and teams.</span>
+          </h1>
+          <p className="max-w-2xl text-sm leading-relaxed text-textSecondary md:text-base">
+            Upload, process, and share in three steps. Built for low-end phones, fast on 4G, and free for daily tasks.
+          </p>
 
-      {/* Main prominent Drag & Drop trigger */}
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.95 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.6, delay: 0.3 }}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        className="mx-auto w-full max-w-xl z-10"
-      >
-        <Link to="/tools/merge" className="block glass-panel p-10 rounded-3xl border border-dashed border-primary/40 hover:border-primary/80 transition-colors text-center group relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
-            <Combine className="w-8 h-8 text-primary" />
+          <Link
+            to="/tools/merge"
+            className="group inline-flex items-center gap-3 rounded-2xl bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+          >
+            <UploadCloud className="h-5 w-5" />
+            Start with Upload
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+
+          <div className="grid gap-2 pt-2 md:grid-cols-3">
+            {trustPoints.map((point) => (
+              <div
+                key={point}
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-xs font-medium text-slate-600"
+              >
+                <Check className="h-4 w-4 text-success" />
+                {point}
+              </div>
+            ))}
           </div>
-          <h2 className="font-display font-bold text-2xl mb-2 text-textPrimary group-hover:text-white transition-colors">Tap to upload files</h2>
-          <p className="text-sm text-textSecondary">or drag and drop your files here (max 50MB)</p>
-        </Link>
-      </motion.div>
+        </motion.div>
+      </section>
 
-      {/* Top Tools Grid */}
-      <motion.section 
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "100px" }}
-        className="grid grid-cols-2 lg:grid-cols-4 gap-4 px-2 max-w-5xl mx-auto w-full z-10"
-      >
-        {topTools.map(tool => (
-          <motion.div key={tool.id} variants={itemVariants}>
-            <Link 
+      <section className="mt-8 space-y-4">
+        <div className="flex items-end justify-between px-1">
+          <div>
+            <h2 className="font-display text-2xl font-semibold text-textPrimary">Top tools</h2>
+            <p className="text-sm text-textSecondary">Most-used actions for phone workflows.</p>
+          </div>
+        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.35 }}
+          className="grid grid-cols-2 gap-3 md:grid-cols-4"
+        >
+          {topTools.map((tool) => (
+            <Link
+              key={tool.id}
               to={`/tools/${tool.id}`}
-              className="glass-card flex flex-col items-center justify-center p-6 gap-4 hover:bg-[rgba(255,255,255,0.1)] transition-all h-full"
+              className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-medium"
             >
-              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${tool.bg}`}>
-                <tool.icon className={`w-6 h-6 ${tool.color}`} />
+              <div className={`mb-4 inline-flex rounded-2xl p-3 ${tool.tint}`}>
+                <tool.icon className="h-5 w-5" />
               </div>
-              <span className="font-display font-semibold text-sm">{tool.name}</span>
+              <h3 className="font-display text-base font-semibold text-textPrimary">{tool.name}</h3>
+              <p className="mt-1 text-xs text-textSecondary">3-step flow with instant download.</p>
+            </Link>
+          ))}
+        </motion.div>
+      </section>
+
+      <section className="mt-8 grid gap-3 md:grid-cols-3">
+        {useCases.map((useCase, index) => (
+          <motion.div
+            key={useCase.title}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.35, delay: index * 0.08 }}
+            className="rounded-2xl border border-slate-200 bg-white p-4 shadow-soft"
+          >
+            <h3 className="font-display text-lg font-semibold text-textPrimary">{useCase.title}</h3>
+            <p className="mt-2 text-sm text-textSecondary">{useCase.description}</p>
+            <Link
+              to={`/tools/${useCase.toolId}`}
+              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-blue-700"
+            >
+              Open workflow
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </motion.div>
         ))}
-      </motion.section>
+      </section>
 
-      {/* Separator */}
-      <motion.div 
-        initial={{ opacity: 0, width: 0 }}
-        whileInView={{ opacity: 0.2, width: "100px" }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="mx-auto h-[1px] bg-gradient-to-r from-transparent via-textSecondary to-transparent my-4"
-      />
-
-      {/* Secondary Tools Grid */}
-      <motion.section 
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-50px" }}
-        className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 max-w-5xl mx-auto w-full px-2 z-10"
-      >
-        {secondaryTools.map(tool => (
-          <motion.div key={tool.id} variants={itemVariants}>
-            <Link 
+      <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-4 shadow-soft">
+        <h2 className="font-display text-xl font-semibold text-textPrimary">More tools</h2>
+        <p className="mt-1 text-sm text-textSecondary">Everything else in one tap.</p>
+        <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-5">
+          {moreTools.map((tool) => (
+            <Link
+              key={tool.id}
               to={`/tools/${tool.id}`}
-              className="flex items-center gap-3 p-3 rounded-xl bg-[rgba(255,255,255,0.03)] hover:bg-[rgba(255,255,255,0.08)] border border-transparent hover:border-white/10 transition-all group"
+              className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
             >
-              <div className="w-8 h-8 rounded-lg bg-[rgba(255,255,255,0.05)] flex items-center justify-center group-hover:scale-110 transition-transform">
-                <tool.icon className={`w-4 h-4 ${tool.color}`} />
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2">
+                  <tool.icon className="h-4 w-4 text-primary" />
+                  {tool.name}
+                </span>
+                <span className="rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
+                  {tool.inputMode}
+                </span>
               </div>
-              <span className="text-xs font-medium text-textSecondary group-hover:text-textPrimary transition-colors">{tool.name}</span>
+              <p className="mt-1 text-[11px] text-textSecondary">{tool.accepted}</p>
             </Link>
-          </motion.div>
-        ))}
-      </motion.section>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import ToolView from './pages/ToolView';
 import BootLoader from './components/BootLoader';
+import HubPage from './pages/HubPage';
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -38,6 +39,62 @@ function AnimatedRoutes() {
               <ToolView />
             </motion.div>
           } 
+        />
+        <Route
+          path="/scan"
+          element={
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 18 }}
+              transition={{ duration: 0.25 }}
+              className="h-full"
+            >
+              <HubPage tab="scan" />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/convert"
+          element={
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 18 }}
+              transition={{ duration: 0.25 }}
+              className="h-full"
+            >
+              <HubPage tab="convert" />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/files"
+          element={
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 18 }}
+              transition={{ duration: 0.25 }}
+              className="h-full"
+            >
+              <HubPage tab="files" />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/more"
+          element={
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 18 }}
+              transition={{ duration: 0.25 }}
+              className="h-full"
+            >
+              <HubPage tab="more" />
+            </motion.div>
+          }
         />
       </Routes>
     </AnimatePresence>

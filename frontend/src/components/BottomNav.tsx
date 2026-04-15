@@ -12,7 +12,7 @@ export default function BottomNav() {
   ];
 
   return (
-    <nav className="glass-panel mx-4 mb-4 rounded-2xl flex justify-between items-center px-2 py-3 overflow-hidden box-border">
+    <nav className="glass-panel mx-4 mb-4 rounded-2xl flex justify-between items-center px-2 py-2 overflow-hidden box-border">
       {tabs.map((tab) => {
         const Icon = tab.icon;
         return (
@@ -20,8 +20,8 @@ export default function BottomNav() {
             key={tab.path}
             to={tab.path}
             className={({ isActive }) =>
-              `relative flex flex-col items-center justify-center w-full transition-colors duration-200 ${
-                isActive ? 'text-primary' : 'text-textSecondary hover:text-textPrimary'
+              `relative flex flex-col items-center justify-center w-full rounded-xl py-2 transition-colors duration-200 ${
+                isActive ? 'text-primary' : 'text-textSecondary hover:text-slate-700'
               }`
             }
           >
@@ -30,13 +30,13 @@ export default function BottomNav() {
                 {isActive && (
                   <motion.div
                     layoutId="bubble"
-                    className="absolute inset-0 bg-primary/10 rounded-xl"
+                    className="absolute inset-0 bg-blue-50 rounded-xl border border-blue-100"
                     transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                   />
                 )}
                 <div className="relative z-10 flex flex-col items-center">
-                  <Icon className="w-6 h-6 mb-1" />
-                  <span className="text-[10px] font-medium tracking-wide">
+                  <Icon className="w-5 h-5 mb-1" />
+                  <span className="text-[10px] font-semibold tracking-wide">
                     {tab.name}
                   </span>
                 </div>
