@@ -19,7 +19,7 @@ export default function StepDownload({ toolId, jobToken, onProcessAnother }: Ste
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [shareLink, setShareLink] = useState<string | null>(null);
-  const downloadUrl = jobToken ? `/api/download/${jobToken}` : '#';
+  const downloadUrl = jobToken ? apiPath(`/api/download/${jobToken}`) : '#';
   const resolvedShareUrl =
     shareLink ?? (downloadUrl === '#' ? downloadUrl : new URL(downloadUrl, window.location.origin).toString());
 
