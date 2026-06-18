@@ -12,3 +12,8 @@ yarn-error.log*
 pnpm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Temporary runtime directories & test files
+backend/tmp/
+test_document.pdf
+test_image.png
