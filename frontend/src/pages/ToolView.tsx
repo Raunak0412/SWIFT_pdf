@@ -5,7 +5,7 @@ import { ChevronLeft, Check, CircleAlert, CircleCheck, X } from 'lucide-react';
 import StepUpload from '../components/tool/StepUpload';
 import StepArrange from '../components/tool/StepArrange';
 import StepDownload from '../components/tool/StepDownload';
-import { getToolName } from '../data/tools';
+import { getToolName, isKnownToolId } from '../data/tools';
 import { createDefaultOptions, type ToolOptions } from '../data/toolOptions';
 import { apiPath, getNetworkErrorMessage } from '../lib/api';
 
@@ -37,7 +37,6 @@ function getAllowedExtensions(toolId?: string) {
       'split',
       'compress',
       'rotate',
-      'pdf-to-image',
       'pdf-to-word',
       'pdf-to-excel',
       'delete-pages',
@@ -57,10 +56,6 @@ function getAllowedExtensions(toolId?: string) {
 
   if (toolId === 'extract' || toolId === 'scan') {
     return new Set([...IMAGE_EXTENSIONS, ...PDF_EXTENSIONS]);
-  }
-
-  if (toolId === 'html-to-pdf') {
-    return null;
   }
 
   return null;
@@ -117,20 +112,6 @@ type UploadMode = 'append' | 'replace';
 function normalizeJobOptions(toolId: string | undefined, options: ToolOptions): Record<string, unknown> {
   const normalized: Record<string, unknown> = { ...options };
 
-  if (toolId === 'pdf-to-image') {
-    normalized.resolution = options.imageResolution;
-    normalized.imageFormat = 'jpg';
-  }
-
-  if (toolId === 'html-to-pdf') {
-    const input = options.htmlInput.trim();
-    if (options.htmlSourceType === 'url') {
-      normalized.url = input;
-    } else {
-      normalized.html = input;
-    }
-  }
-
   if (toolId === 'delete-pages') {
     normalized.deletePages = options.deletePages.trim();
   }
@@ -159,6 +140,13 @@ export default function ToolView() {
   const toastTimerRef = useRef<number | null>(null);
 
   const [jobToken, setJobToken] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isKnownToolId(id)) {
+      navigate('/', { replace: true });
+    }
+  }, [id, navigate]);
+
   const steps = [
     { id: 1 as const, name: 'Upload' },
     { id: 2 as const, name: 'Arrange' },

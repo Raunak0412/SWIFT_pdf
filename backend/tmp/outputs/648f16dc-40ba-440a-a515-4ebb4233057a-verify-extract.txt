@@ -1,0 +1,700 @@
+COMPUTER NETWORKS LAB MANUAL
+Department of Computer Science and Engineering
+Course Code: ENCS352
+Index
+Experiment 1: Create a simple network with multiple PCs, switches, and routers.
+Experiment 2: Assign IP addresses to devices and configure basic connectivity.
+Experiment 3: Test connectivity between PCs using ping and trace routes.
+Experiment 4: Configure VLANs on switches and assign ports to specific VLANs.
+Experiment 5: Enable inter-VLAN routing using a router or Layer 3 switch.
+Experiment 6: Test connectivity between PCs in different VLANs.
+Experiment 7: Set up a network with multiple routers.
+Experiment 8: Configure static routes on routers to enable communication between
+networks.
+Experiment 9: Verify routing tables and test connectivity between networks.
+Experiment 10: Set up a network with a private IP address space.
+Experiment 11: Configure NAT on a router to enable translation between private and
+public IP addresses.
+Experiment 12: Test connectivity between devices on the private network and the
+Internet.
+Experiment 13: Create a wireless network using access points and wireless clients.
+Experiment 14: Simulate network issues such as connectivity problems, routing errors, or
+misconfigurations.
+Experiment 15: Design and implement a network traffic monitoring.
+Experiment 16: Implementation of Distance Vector Routing Algorithm (Bellman-Ford).
+Experiment 17: Implementation of Link State Routing Algorithm (Dijkstra).
+Index
+S.No.
+Experiment Name
+Page No.
+1
+Create a simple network with multiple PCs, switches, and
+routers.
+2
+2
+Assign IP addresses to devices and configure basic
+connectivity.
+4
+3
+Test connectivity between PCs using ping and trace routes.
+6
+4
+Configure VLANs on switches and assign ports to specific VLANs.
+8
+5
+Enable inter-VLAN routing using a router or Layer 3 switch.
+10
+6
+Test connectivity between PCs in different VLANs.
+12
+7
+Set up a network with multiple routers.
+14
+8
+Configure static routes on routers to enable communication
+between networks.
+16
+9
+Verify routing tables and test connectivity between networks.
+18
+10
+Set up a network with a private IP address space.
+20
+11
+Configure NAT on a router to enable translation between
+private and public IP addresses.
+22
+12
+Test connectivity between devices on the private network and
+the Internet.
+24
+13
+Create a wireless network using access points and wireless
+clients.
+26
+14
+Simulate network issues such as connectivity problems, routing
+errors, or misconfigurations.
+28
+15
+Design and implement a network traffic monitoring.
+30
+16
+Implementation of Distance Vector Routing Algorithm
+(Bellman-Ford).
+32
+17
+Implementation of Link State Routing Algorithm (Dijkstra).
+35
+18
+Implementation of Routing Information Protocol (RIP)
+Simulation.
+38
+1
+Page 1 of 40
+
+Experiment 1: Create a simple network with multiple PCs,
+switches, and routers.
+Objective:
+Create a simple network with multiple PCs, switches, and routers.
+Theory:
+A computer network is a set of computers sharing resources located on or provided by network
+nodes. A switch connects devices within a network, while a router connects multiple networks.
+This experiment focuses on building a simple Local Area Network (LAN).
+Commands / Steps:
+1. Open Cisco Packet Tracer.
+2. Drag and drop 3 PCs onto the workspace.
+3. Add a Switch (e.g., 2960).
+4. Add a Router (e.g., 1941).
+5. Use Straight-through cables to connect PCs to the switch and the 
+switch to the router.
+To bring up the router interface, enter:
+ Router(config-if)# no shutdown
+Expected Output:
+Topology successfully created. Link lights on switch ports will 
+eventually turn green indicating STP convergence. The router 
+interface will remain red until administratively turned on.
+Screenshot:
+2
+Page 2 of 40
+
+3
+Page 3 of 40
+
+Experiment 2: Assign IP addresses to devices and configure
+basic connectivity.
+Objective:
+Assign IP addresses to devices and configure basic connectivity.
+Theory:
+IP addressing is essential for identifying devices on a network. Basic connectivity involves
+assigning logical addresses (IPv4) to host devices and configuring the default gateway on the
+router to allow inter-network communication.
+Commands / Steps:
+Router Configuration:
+Router> enable
+Router# configure terminal
+Router(config)# interface gigabitEthernet 0/0
+Router(config-if)# ip address 192.168.10.1 255.255.255.0
+Router(config-if)# no shutdown
+PC Configuration:
+PC0 IP: 192.168.10.10, Subnet Mask: 255.255.255.0, Gateway: 
+192.168.10.1
+PC1 IP: 192.168.10.11, Subnet Mask: 255.255.255.0, Gateway: 
+192.168.10.1
+PC2 IP: 192.168.10.12, Subnet Mask: 255.255.255.0, Gateway: 
+192.168.10.1
+Expected Output:
+Router# show ip interface brief
+Interface              IP-Address      OK? Method Status             
+Protocol
+GigabitEthernet0/0     192.168.10.1    YES manual up                 
+up
+All link lights are now green.
+Screenshot:
+4
+Page 4 of 40
+
+5
+Page 5 of 40
+
+Experiment 3: Test connectivity between PCs using ping and
+trace routes.
+Objective:
+Test connectivity between PCs using ping and trace routes.
+Theory:
+Ping uses ICMP (Internet Control Message Protocol) echo request and reply messages to test
+reachability. Traceroute records the route (path) and measures transit delays of packets across a
+network.
+Commands / Steps:
+On PC0 (192.168.10.10) Command Prompt:
+C:\> ping 192.168.10.11
+C:\> tracert 192.168.10.1
+Expected Output:
+Pinging 192.168.10.11 with 32 bytes of data:
+Reply from 192.168.10.11: bytes=32 time<1ms TTL=128
+Tracing route to 192.168.10.1 over a maximum of 30 hops:
+ 1 <1 ms <1 ms <1 ms 192.168.10.1
+Trace complete.
+Screenshot:
+6
+Page 6 of 40
+
+7
+Page 7 of 40
+
+Experiment 4: Configure VLANs on switches and assign
+ports to specific VLANs.
+Objective:
+Configure VLANs on switches and assign ports to specific VLANs.
+Theory:
+Virtual Local Area Networks (VLANs) logically segment a network within the same physical
+infrastructure. It helps in isolating broadcast domains, improving security, and reducing
+congestion.
+Commands / Steps:
+Switch Configuration:
+Switch> enable
+Switch# config t
+Switch(config)# vlan 10
+Switch(config-vlan)# name HR
+Switch(config-vlan)# exit
+Switch(config)# interface f0/1
+Switch(config-if)# switchport mode access
+Switch(config-if)# switchport access vlan 10
+Expected Output:
+Switch# show vlan brief
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------
+------------
+1    default                          active    Fa0/2, Fa0/3, ...
+10   HR                               active    Fa0/1
+Screenshot:
+8
+Page 8 of 40
+
+9
+Page 9 of 40
+
+Experiment 5: Enable inter-VLAN routing using a router or
+Layer 3 switch.
+Objective:
+Enable inter-VLAN routing using a router or Layer 3 switch.
+Theory:
+Inter-VLAN routing allows communication between different VLANs. A Router-on-a-stick
+topology uses a single physical interface with multiple sub-interfaces, each assigned to a specific
+VLAN with 802.1Q encapsulation.
+Commands / Steps:
+Router Configuration:
+Router(config)# int g0/0
+Router(config-if)# no shut
+Router(config)# int g0/0.10
+Router(config-subif)# encapsulation dot1Q 10
+Router(config-subif)# ip address 192.168.10.1 255.255.255.0
+Switch Configuration:
+Switch(config)# int g0/1
+Switch(config-if)# switchport mode trunk
+Expected Output:
+Router# show ip route
+C   192.168.10.0/24 is directly connected, GigabitEthernet0/0.10
+Switch# show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      1
+Screenshot:
+10
+Page 10 of 40
+
+11
+Page 11 of 40
+
+Experiment 6: Test connectivity between PCs in different
+VLANs.
+Objective:
+Test connectivity between PCs in different VLANs.
+Theory:
+Testing inter-VLAN connectivity ensures that routing rules and sub-interfaces are properly set
+up. ICMP packets are routed by the Layer 3 device between the separated broadcast domains.
+Commands / Steps:
+PC1 (VLAN 10, IP: 192.168.10.2, GW: 192.168.10.1)
+PC2 (VLAN 20, IP: 192.168.20.2, GW: 192.168.20.1)
+On PC1 Command Prompt:
+C:\> ping 192.168.20.2
+Expected Output:
+Pinging 192.168.20.2 with 32 bytes of data:
+Request timed out. (ARP process)
+Reply from 192.168.20.2: bytes=32 time=2ms TTL=127
+Reply from 192.168.20.2: bytes=32 time=1ms TTL=127
+Ping is successful indicating inter-VLAN routing works.
+Screenshot:
+12
+Page 12 of 40
+
+13
+Page 13 of 40
+
+Experiment 7: Set up a network with multiple routers.
+Objective:
+Set up a network with multiple routers.
+Theory:
+Setting up multiple routers involves linking them through serial or gigabit interfaces to form
+Wide Area Networks (WANs) or extensive enterprise networks.
+Commands / Steps:
+Router1 (R1) Configuration:
+R1(config)# int s0/0/0
+R1(config-if)# ip address 10.0.0.1 255.255.255.252
+R1(config-if)# clock rate 64000
+R1(config-if)# no shut
+Router2 (R2) Configuration:
+R2(config)# int s0/0/0
+R2(config-if)# ip address 10.0.0.2 255.255.255.252
+R2(config-if)# no shut
+Expected Output:
+R1# show ip interface brief
+Interface              IP-Address      OK? Method Status             
+Protocol
+Serial0/0/0            10.0.0.1        YES manual up                 
+up
+R2# ping 10.0.0.1
+!!!!!
+Success rate is 100 percent (5/5).
+Screenshot:
+14
+Page 14 of 40
+
+15
+Page 15 of 40
+
+Experiment 8: Configure static routes on routers to enable
+communication between networks.
+Objective:
+Configure static routes on routers to enable communication between networks.
+Theory:
+Static routing requires a network administrator to manually configure the routes. It consumes
+fewer resources and provides better security but lacks scalability for large networks.
+Commands / Steps:
+On Router 1 (to reach Network 192.168.2.0/24 via R2):
+R1(config)# ip route 192.168.2.0 255.255.255.0 10.0.0.2
+On Router 2 (to reach Network 192.168.1.0/24 via R1):
+R2(config)# ip route 192.168.1.0 255.255.255.0 10.0.0.1
+Expected Output:
+R1# show ip route
+S    192.168.2.0/24 [1/0] via 10.0.0.2
+C    10.0.0.0/30 is directly connected, Serial0/0/0
+C    192.168.1.0/24 is directly connected, GigabitEthernet0/0
+Screenshot:
+16
+Page 16 of 40
+
+17
+Page 17 of 40
+
+Experiment 9: Verify routing tables and test connectivity
+between networks.
+Objective:
+Verify routing tables and test connectivity between networks.
+Theory:
+Verification of routing tables ensures the static or dynamic routes are correctly populated in the
+Routing Information Base (RIB). Connectivity testing confirms data plane forwarding.
+Commands / Steps:
+On R1:
+R1# show ip route
+R1# ping 192.168.2.2
+On PC (192.168.1.2):
+C:\> tracert 192.168.2.2
+Expected Output:
+Tracing route to 192.168.2.2 over a maximum of 30 hops:
+  1    <1 ms    <1 ms    <1 ms  192.168.1.1
+  2     2 ms     1 ms     2 ms  10.0.0.2
+  3     3 ms     2 ms     2 ms  192.168.2.2
+Trace complete.
+Screenshot:
+18
+Page 18 of 40
+
+19
+Page 19 of 40
+
+Experiment 10: Set up a network with a private IP address
+space.
+Objective:
+Set up a network with a private IP address space.
+Theory:
+Private IP addressing (defined in RFC 1918) provides IP addresses for internal networks which
+are non-routable on the public Internet, saving IPv4 address space.
+Commands / Steps:
+Configure DHCP Server or manual IPs from range 10.0.0.0/8, 
+172.16.0.0/12, or 192.168.0.0/16.
+Router(config)# int g0/0
+Router(config-if)# ip address 10.1.1.1 255.255.255.0
+Router(config-if)# no shut
+Assign 10.1.1.5 to PC.
+Expected Output:
+PC> ipconfig
+IPv4 Address. . . . . . . . . . . : 10.1.1.5
+Subnet Mask . . . . . . . . . . . : 255.255.255.0
+Default Gateway . . . . . . . . . : 10.1.1.1
+Screenshot:
+20
+Page 20 of 40
+
+21
+Page 21 of 40
+
+Experiment 11: Configure NAT on a router to enable
+translation between private and public IP addresses.
+Objective:
+Configure NAT on a router to enable translation between private and public IP addresses.
+Theory:
+Network Address Translation (NAT) maps internal private IP addresses to external public IP
+addresses so devices can access the internet.
+Commands / Steps:
+Router Configuration for PAT (Port Address Translation):
+Router(config)# access-list 1 permit 10.1.1.0 0.0.0.255
+Router(config)# ip nat inside source list 1 interface gig0/1 
+overload
+Router(config)# int g0/0
+Router(config-if)# ip nat inside
+Router(config)# int g0/1
+Router(config-if)# ip nat outside
+Expected Output:
+Router# show ip nat translations
+Pro  Inside global     Inside local       Outside local      
+Outside global
+icmp 203.0.113.1:1     10.1.1.5:1         8.8.8.8:1          
+8.8.8.8:1
+Screenshot:
+22
+Page 22 of 40
+
+23
+Page 23 of 40
+
+Experiment 12: Test connectivity between devices on the
+private network and the Internet.
+Objective:
+Test connectivity between devices on the private network and the Internet.
+Theory:
+Testing NAT involves sending packets to an external network (Internet simulator/Server) from a
+private IP and verifying the translation on the NAT router.
+Commands / Steps:
+On Internal PC (10.1.1.5):
+C:\> ping 8.8.8.8 (External Server IP)
+On Router:
+Router# debug ip nat
+Expected Output:
+Pinging 8.8.8.8 with 32 bytes of data:
+Reply from 8.8.8.8: bytes=32 time=5ms TTL=110
+Router Debug:
+NAT*: s=10.1.1.5->203.0.113.1, d=8.8.8.8 [14]
+NAT*: s=8.8.8.8, d=203.0.113.1->10.1.1.5 [14]
+Screenshot:
+24
+Page 24 of 40
+
+25
+Page 25 of 40
+
+Experiment 13: Create a wireless network using access
+points and wireless clients.
+Objective:
+Create a wireless network using access points and wireless clients.
+Theory:
+Wireless LANs (WLANs) allow devices to connect to the network without physical cables using
+Access Points (APs). IEEE 802.11 standards govern these wireless communications.
+Commands / Steps:
+Access Point Configuration:
+1. Set SSID to 'MyLabWIFI'.
+2. Set Authentication to WPA2-PSK and enter password 
+'securepass123'.
+Wireless Client (PC):
+1. Remove Ethernet module, insert WMP300N wireless module.
+2. Go to PC Wireless > Connect > Select 'MyLabWIFI' > Enter 
+password.
+Expected Output:
+PC Wireless interface shows 'Connected'.
+PC receives an IP address via DHCP from the connected router.
+Ping to Gateway is successful over the air.
+Screenshot:
+26
+Page 26 of 40
+
+27
+Page 27 of 40
+
+Experiment 14: Simulate network issues such as connectivity
+problems, routing errors, or misconfigurations.
+Objective:
+Simulate network issues such as connectivity problems, routing errors, or misconfigurations.
+Theory:
+Network troubleshooting is a crucial skill. Simulating faults helps understand the symptoms of
+broken links, misconfigured IPs, or missing routes.
+Commands / Steps:
+1. Go to Router R1 and shut down the serial interface connecting to 
+R2.
+   R1(config)# int s0/0/0
+   R1(config-if)# shutdown
+2. From PC on R1's network, ping PC on R2's network.
+3. Restore the link using 'no shutdown'.
+Expected Output:
+When interface s0/0/0 is shut down:
+  C:\> ping 192.168.20.2
+  Request timed out.
+  Destination host unreachable.
+After restoring with 'no shutdown': Ping successful (Reply 
+received).
+Screenshot:
+28
+Page 28 of 40
+
+29
+Page 29 of 40
+
+Experiment 15: Design and implement a network traffic
+monitoring.
+Objective:
+Design and implement a network traffic monitoring.
+Theory:
+Traffic monitoring helps in analyzing network performance and detecting anomalies. Port
+Mirroring (SPAN) copies traffic from one port to another for analysis (e.g., using Wireshark).
+Commands / Steps:
+Switch Configuration for SPAN:
+Switch(config)# monitor session 1 source interface fastEthernet 0/1
+Switch(config)# monitor session 1 destination interface 
+fastEthernet 0/24
+Connect a PC with a packet sniffer to f0/24.
+Expected Output:
+Switch# show monitor session 1
+Session 1
+---------
+Type                   : Local Session
+Source Ports           :
+    Both               : Fa0/1
+Destination Ports      : Fa0/24
+Sniffer PC captures all ICMP/TCP traffic flowing through Fa0/1.
+Screenshot:
+30
+Page 30 of 40
+
+31
+Page 31 of 40
+
+Experiment 16: Implementation of Distance Vector Routing
+Algorithm (Bellman-Ford).
+Objective:
+Implementation of Distance Vector Routing Algorithm (Bellman-Ford).
+Theory:
+Distance Vector Routing uses the Bellman-Ford algorithm to compute shortest paths. Each
+router maintains a distance table and periodically exchanges it with its neighbors.
+Commands / Steps:
+class Graph:
+    def __init__(self, vertices):
+        self.V = vertices
+        self.graph = []
+    def add_edge(self, u, v, w):
+        self.graph.append([u, v, w])
+    def bellman_ford(self, src):
+        dist = [float("Inf")] * self.V
+        dist[src] = 0
+        for _ in range(self.V - 1):
+            for u, v, w in self.graph:
+                if dist[u] != float("Inf") and dist[u] + w < 
+dist[v]:
+                    dist[v] = dist[u] + w
+        print("Vertex Distance from Source")
+        for i in range(self.V):
+            print("{0}\t\t{1}".format(i, dist[i]))
+# Test the algorithm
+g = Graph(5)
+g.add_edge(0, 1, -1)
+g.add_edge(0, 2, 4)
+g.add_edge(1, 2, 3)
+g.add_edge(1, 3, 2)
+32
+Page 32 of 40
+
+g.add_edge(1, 4, 2)
+g.add_edge(3, 2, 5)
+g.add_edge(3, 1, 1)
+g.add_edge(4, 3, -3)
+g.bellman_ford(0)
+Expected Output:
+Vertex  Distance from Source
+0         0
+1        -1
+2         2
+3        -2
+4         1
+Screenshot:
+33
+Page 33 of 40
+
+34
+Page 34 of 40
+
+Experiment 17: Implementation of Link State Routing
+Algorithm (Dijkstra).
+Objective:
+Implementation of Link State Routing Algorithm (Dijkstra).
+Theory:
+Link State Routing requires every router to have complete topology information. It uses
+Dijkstra's algorithm to calculate the shortest path to all destinations locally.
+Commands / Steps:
+import sys
+class Graph():
+    def __init__(self, vertices):
+        self.V = vertices
+        self.graph = [[0 for column in range(vertices)] 
+                      for row in range(vertices)]
+    def min_distance(self, dist, sptSet):
+        min_val = sys.maxsize
+        min_index = -1
+        for v in range(self.V):
+            if dist[v] < min_val and sptSet[v] == False:
+                min_val = dist[v]
+                min_index = v
+        return min_index
+    def dijkstra(self, src):
+        dist = [sys.maxsize] * self.V
+        dist[src] = 0
+        sptSet = [False] * self.V
+        for cout in range(self.V):
+            u = self.min_distance(dist, sptSet)
+            sptSet[u] = True
+            for v in range(self.V):
+                if self.graph[u][v] > 0 and sptSet[v] == False and 
+35
+Page 35 of 40
+
+\
+                   dist[v] > dist[u] + self.graph[u][v]:
+                    dist[v] = dist[u] + self.graph[u][v]
+        print("Vertex \tDistance from Source")
+        for node in range(self.V):
+            print(node, "\t", dist[node])
+g = Graph(9)
+g.graph = [[0, 4, 0, 0, 0, 0, 0, 8, 0],
+           [4, 0, 8, 0, 0, 0, 0, 11, 0],
+           [0, 8, 0, 7, 0, 4, 0, 0, 2],
+           [0, 0, 7, 0, 9, 14, 0, 0, 0],
+           [0, 0, 0, 9, 0, 10, 0, 0, 0],
+           [0, 0, 4, 14, 10, 0, 2, 0, 0],
+           [0, 0, 0, 0, 0, 2, 0, 1, 6],
+           [8, 11, 0, 0, 0, 0, 1, 0, 7],
+           [0, 0, 2, 0, 0, 0, 6, 7, 0]]
+g.dijkstra(0)
+Expected Output:
+Vertex   Distance from Source
+0          0
+1          4
+2         12
+3         19
+4         21
+5         11
+6          9
+7          8
+8         14
+Screenshot:
+36
+Page 36 of 40
+
+37
+Page 37 of 40
+
+Experiment 18: Implementation of Routing Information
+Protocol (RIP) Simulation.
+Objective:
+Implementation of Routing Information Protocol (RIP) Simulation.
+Theory:
+Routing Information Protocol (RIP) uses hop count as a routing metric. In this simulation, we
+model routing table updates based on distance vectors between neighboring nodes.
+Commands / Steps:
+# RIP Routing Table Update Simulation
+class Router:
+    def __init__(self, name):
+        self.name = name
+        self.routing_table = {name: 0}
+        
+    def add_neighbor(self, neighbor, cost):
+        self.routing_table[neighbor] = cost
+        
+    def update_table(self, neighbor_name, neighbor_table, 
+link_cost):
+        updated = False
+        for dest, cost in neighbor_table.items():
+            new_cost = cost + link_cost
+            if dest not in self.routing_table or \
+                self.routing_table[dest] > new_cost:
+                self.routing_table[dest] = new_cost
+                print(f"Router {self.name} updated path to {dest} 
+via {neighbor_name}. New cost: {new_cost}")
+                updated = True
+        return updated
+# Setup Routers
+routerA = Router('A')
+routerB = Router('B')
+routerC = Router('C')
+38
+Page 38 of 40
+
+# Initial Links
+routerA.add_neighbor('B', 1)
+routerA.add_neighbor('C', 5)
+routerB.add_neighbor('A', 1)
+routerB.add_neighbor('C', 2)
+routerC.add_neighbor('A', 5)
+routerC.add_neighbor('B', 2)
+print(f"Initial Table A: {routerA.routing_table}")
+# Simulate RIP update (B sends its table to A)
+print("\n-- Exchanging Tables --")
+routerA.update_table('B', routerB.routing_table, 
+routerA.routing_table['B'])
+print(f"\nUpdated Table A: {routerA.routing_table}")
+Expected Output:
+Initial Table A: {'A': 0, 'B': 1, 'C': 5}
+-- Exchanging Tables --
+Router A updated path to C via B. New cost: 3
+Updated Table A: {'A': 0, 'B': 1, 'C': 3}
+Screenshot:
+39
+Page 39 of 40
+
+40
+Page 40 of 40

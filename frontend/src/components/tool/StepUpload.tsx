@@ -30,7 +30,6 @@ const pdfOnlyTools = new Set([
   'rotate',
   'delete-pages',
   'protect',
-  'pdf-to-image',
   'pdf-to-word',
   'pdf-to-excel',
 ]);
@@ -40,26 +39,24 @@ const imageEnabledTools = new Set(['image-to-pdf', 'scan', 'extract']);
 
 function getAllowedExtensionsForTool(toolId?: string) {
   if (!toolId) {
-    return new Set(['.pdf', '.png', '.jpg', '.jpeg', '.heic', '.webp', '.doc', '.docx', '.ppt', '.pptx', '.xls', '.xlsx', '.html', '.htm']);
+    return new Set(['.pdf', '.png', '.jpg', '.jpeg', '.heic', '.webp', '.doc', '.docx', '.ppt', '.pptx', '.xls', '.xlsx']);
   }
   if (pdfOnlyTools.has(toolId)) return new Set(['.pdf']);
   if (toolId === 'office-to-pdf') return new Set(['.doc', '.docx', '.ppt', '.pptx', '.xls', '.xlsx']);
   if (toolId === 'image-to-pdf') return new Set(['.png', '.jpg', '.jpeg', '.heic', '.webp']);
   if (toolId === 'scan' || toolId === 'extract') return new Set(['.pdf', '.png', '.jpg', '.jpeg', '.heic', '.webp']);
-  if (toolId === 'html-to-pdf') return new Set(['.html', '.htm']);
-  return new Set(['.pdf', '.png', '.jpg', '.jpeg', '.heic', '.webp', '.doc', '.docx', '.ppt', '.pptx', '.xls', '.xlsx', '.html', '.htm']);
+  return new Set(['.pdf', '.png', '.jpg', '.jpeg', '.heic', '.webp', '.doc', '.docx', '.ppt', '.pptx', '.xls', '.xlsx']);
 }
 
 function getFileAcceptForTool(toolId?: string) {
   if (!toolId) {
-    return '.pdf,.png,.jpg,.jpeg,.heic,.webp,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.html,.htm';
+    return '.pdf,.png,.jpg,.jpeg,.heic,.webp,.doc,.docx,.ppt,.pptx,.xls,.xlsx';
   }
   if (pdfOnlyTools.has(toolId)) return '.pdf';
   if (toolId === 'office-to-pdf') return '.doc,.docx,.ppt,.pptx,.xls,.xlsx';
   if (toolId === 'image-to-pdf') return '.png,.jpg,.jpeg,.heic,.webp';
   if (toolId === 'scan' || toolId === 'extract') return '.pdf,.png,.jpg,.jpeg,.heic,.webp';
-  if (toolId === 'html-to-pdf') return '.html,.htm';
-  return '.pdf,.png,.jpg,.jpeg,.heic,.webp,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.html,.htm';
+  return '.pdf,.png,.jpg,.jpeg,.heic,.webp,.doc,.docx,.ppt,.pptx,.xls,.xlsx';
 }
 
 function getPickerTypes(toolId?: string, imagesOnly = false) {
@@ -87,7 +84,6 @@ function getPickerTypes(toolId?: string, imagesOnly = false) {
           'application/vnd.ms-powerpoint': ['.ppt'],
           'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'],
           'application/vnd.ms-excel': ['.xls'],
-          'text/html': ['.html', '.htm'],
         },
       },
     ];
@@ -143,17 +139,6 @@ function getPickerTypes(toolId?: string, imagesOnly = false) {
     ];
   }
 
-  if (toolId === 'html-to-pdf') {
-    return [
-      {
-        description: 'HTML files',
-        accept: {
-          'text/html': ['.html', '.htm'],
-        },
-      },
-    ];
-  }
-
   return [
     {
       description: 'Documents',
@@ -166,7 +151,6 @@ function getPickerTypes(toolId?: string, imagesOnly = false) {
         'application/vnd.ms-powerpoint': ['.ppt'],
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'],
         'application/vnd.ms-excel': ['.xls'],
-        'text/html': ['.html', '.htm'],
       },
     },
   ];

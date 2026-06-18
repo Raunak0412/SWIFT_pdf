@@ -169,11 +169,9 @@ export default function StepArrange({
     if (toolId === 'image-to-pdf') return `Page size: ${options.pageSize}`;
     if (toolId === 'scan') return `Scan output page size: ${options.pageSize}`;
     if (toolId === 'delete-pages') return options.deletePages ? `Delete pages: ${options.deletePages}` : 'Delete pages: none';
-    if (toolId === 'pdf-to-image') return `Resolution: ${options.imageResolution} DPI`;
     if (toolId === 'pdf-to-word') return 'Text PDF to editable DOCX';
     if (toolId === 'office-to-pdf') return 'DOCX, PPTX, XLSX to PDF';
     if (toolId === 'pdf-to-excel') return 'Table extraction to XLSX';
-    if (toolId === 'html-to-pdf') return `Source: ${options.htmlSourceType === 'url' ? 'URL' : 'HTML code'}`;
     if (toolId === 'split') {
       if (options.splitMode === 'range') return `Split by range: ${options.splitRange}`;
       if (options.splitMode === 'every-n-pages') return `Split every ${options.splitEvery} page(s)`;
@@ -313,7 +311,7 @@ export default function StepArrange({
                 type="file"
                 className="hidden"
                 multiple
-                accept=".pdf,.png,.jpg,.jpeg,.heic,.webp,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.html,.htm"
+                accept=".pdf,.png,.jpg,.jpeg,.heic,.webp,.doc,.docx,.ppt,.pptx,.xls,.xlsx"
                 onChange={handleAdditionalFiles}
               />
               <input
@@ -398,21 +396,6 @@ export default function StepArrange({
                 </label>
               )}
 
-              {toolId === 'pdf-to-image' && (
-                <label className="text-xs font-semibold text-slate-600">
-                  Output resolution
-                  <select
-                    value={options.imageResolution}
-                    onChange={(event) => updateOption('imageResolution', Number(event.target.value) as ToolOptions['imageResolution'])}
-                    className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-300"
-                  >
-                    <option value={72}>72 DPI for screen</option>
-                    <option value={150}>150 DPI for print</option>
-                    <option value={300}>300 DPI high quality</option>
-                  </select>
-                </label>
-              )}
-
               {toolId === 'pdf-to-word' && (
                 <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-3 text-xs font-medium text-amber-900">
                   Best for text-based PDFs. Scanned PDFs may convert with lower accuracy and require OCR cleanup.
@@ -421,7 +404,7 @@ export default function StepArrange({
 
               {toolId === 'office-to-pdf' && (
                 <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-3 text-xs font-medium text-slate-700">
-                  Upload `.docx`, `.pptx`, or `.xlsx` files for conversion. LibreOffice must be installed on the backend host.
+                  Upload `.docx`, `.pptx`, or `.xlsx` files for conversion. LibreOffice must be installed on the backend host, or set `OFFICE_BIN` if it is not on PATH.
                 </div>
               )}
 
@@ -429,41 +412,6 @@ export default function StepArrange({
                 <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-3 text-xs font-medium text-slate-700">
                   Extracts PDF tables into XLSX. For best results, use PDFs with clear table lines and text.
                 </div>
-              )}
-
-              {toolId === 'html-to-pdf' && (
-                <>
-                  <label className="text-xs font-semibold text-slate-600">
-                    Source type
-                    <select
-                      value={options.htmlSourceType}
-                      onChange={(event) => updateOption('htmlSourceType', event.target.value as ToolOptions['htmlSourceType'])}
-                      className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-300"
-                    >
-                      <option value="url">URL</option>
-                      <option value="html">HTML code</option>
-                    </select>
-                  </label>
-                  <label className="text-xs font-semibold text-slate-600">
-                    {options.htmlSourceType === 'url' ? 'Page URL' : 'HTML source'}
-                    {options.htmlSourceType === 'url' ? (
-                      <input
-                        type="url"
-                        value={options.htmlInput}
-                        onChange={(event) => updateOption('htmlInput', event.target.value)}
-                        className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-300"
-                        placeholder="https://example.com"
-                      />
-                    ) : (
-                      <textarea
-                        value={options.htmlInput}
-                        onChange={(event) => updateOption('htmlInput', event.target.value)}
-                        className="mt-1 min-h-28 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-300"
-                        placeholder="<html>...</html>"
-                      />
-                    )}
-                  </label>
-                </>
               )}
 
               {toolId === 'split' && (

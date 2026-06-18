@@ -8,7 +8,6 @@ import {
   FileSpreadsheet,
   FileText,
   Focus,
-  Globe,
   Lock,
   Scissors,
   Settings2,
@@ -25,11 +24,9 @@ const topTools = [
 ];
 
 const moreTools = [
-  { id: 'pdf-to-image', name: 'PDF to Image', icon: FileImage, inputMode: 'Files only', accepted: 'PDF only' },
   { id: 'pdf-to-word', name: 'PDF to Word', icon: FileText, inputMode: 'Files only', accepted: 'PDF only' },
   { id: 'office-to-pdf', name: 'Office to PDF', icon: FileText, inputMode: 'Files only', accepted: 'DOC, DOCX, PPT, PPTX, XLS, XLSX' },
   { id: 'pdf-to-excel', name: 'PDF to Excel', icon: FileSpreadsheet, inputMode: 'Files only', accepted: 'PDF only' },
-  { id: 'html-to-pdf', name: 'HTML to PDF', icon: Globe, inputMode: 'URL/HTML', accepted: 'URL, HTML, HTM' },
   { id: 'rotate', name: 'Rotate Pages', icon: Settings2, inputMode: 'Files only', accepted: 'PDF only' },
   { id: 'scan', name: 'Scan PDF', icon: Focus, inputMode: 'Files + Camera', accepted: 'PDF, JPG, PNG, HEIC, WebP' },
   { id: 'extract', name: 'Extract Text', icon: Type, inputMode: 'Files + Camera', accepted: 'PDF, JPG, PNG, HEIC, WebP' },

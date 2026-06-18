@@ -2,7 +2,7 @@ import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
 import { getUpload, registerOutputFile } from './storage';
-import { runNodeWorker, runPythonWorker } from './workerRunner';
+import { runPythonWorker } from './workerRunner';
 import type { JobPayload, OutputRecord, UploadRecord } from '../types';
 
 const pdfMime = 'application/pdf';
@@ -64,45 +64,6 @@ async function dispatchWithPythonScript(params: {
   );
   const outputName = getOutputName(params.payload, params.outputExtension);
   const result = await runPythonWorker(
-    params.scriptName,
-    [tempOutputPath, ...params.args],
-    params.onProgress
-  );
-
-  if (!result.outputPath) {
-    throw new Error(`${params.scriptName} did not return an output path.`);
-  }
-
-  try {
-    return await registerOutputFile({
-      jobToken: params.payload.jobToken,
-      fileName: outputName,
-      mimeType: params.mimeType,
-      sourcePath: result.outputPath,
-      metadata: {
-        ...(result.metadata || {}),
-        warnings: result.warnings || [],
-      },
-    });
-  } finally {
-    await fs.rm(result.outputPath, { force: true });
-  }
-}
-
-async function dispatchWithNodeScript(params: {
-  payload: JobPayload;
-  scriptName: string;
-  outputExtension: string;
-  mimeType: string;
-  args: string[];
-  onProgress?: (progress: number) => void;
-}) {
-  const tempOutputPath = path.join(
-    os.tmpdir(),
-    `${params.payload.jobToken}-${params.scriptName}-${Date.now()}.${params.outputExtension}`
-  );
-  const outputName = getOutputName(params.payload, params.outputExtension);
-  const result = await runNodeWorker(
     params.scriptName,
     [tempOutputPath, ...params.args],
     params.onProgress
@@ -266,33 +227,6 @@ async function dispatchRotatePdf(
   });
 }
 
-async function dispatchPdfToImage(
-  payload: JobPayload,
-  onProgress?: (progress: number) => void
-): Promise<OutputRecord> {
-  const uploads = getRequiredUploads(payload, 1);
-  ensureExtensions(uploads, pdfExtensions, 'pdf-to-image');
-
-  const resolution = Number(payload.options.resolution || payload.options.imageResolution || 150);
-  if (![72, 150, 300].includes(resolution)) {
-    throw new Error(`Unsupported resolution value: ${resolution}`);
-  }
-
-  const imageFormat = String(payload.options.imageFormat || 'jpg').toLowerCase();
-  if (!['jpg', 'png'].includes(imageFormat)) {
-    throw new Error(`Unsupported image format: ${imageFormat}`);
-  }
-
-  return dispatchWithPythonScript({
-    payload,
-    scriptName: 'pdf_to_image.py',
-    outputExtension: 'zip',
-    mimeType: zipMime,
-    args: [String(resolution), imageFormat, uploads[0].storedPath],
-    onProgress,
-  });
-}
-
 async function dispatchPdfToWord(
   payload: JobPayload,
   onProgress?: (progress: number) => void
@@ -342,46 +276,6 @@ async function dispatchPdfToExcel(
     args: [uploads[0].storedPath],
     onProgress,
   });
-}
-
-async function dispatchHtmlToPdf(
-  payload: JobPayload,
-  onProgress?: (progress: number) => void
-): Promise<OutputRecord> {
-  const sourceType = String(payload.options.htmlSourceType || '').trim().toLowerCase();
-  const htmlInput = String(payload.options.htmlInput || '').trim();
-  const url = String(payload.options.url || (sourceType === 'url' ? htmlInput : '')).trim();
-  const html = String(payload.options.html || (sourceType === 'html' ? htmlInput : '')).trim();
-
-  if (!url && !html) {
-    throw new Error('html-to-pdf requires either options.url or options.html.');
-  }
-
-  if (url) {
-    return dispatchWithNodeScript({
-      payload,
-      scriptName: 'html_to_pdf.js',
-      outputExtension: 'pdf',
-      mimeType: pdfMime,
-      args: ['url', url],
-      onProgress,
-    });
-  }
-
-  const tempHtmlPath = path.join(os.tmpdir(), `${payload.jobToken}-source.html`);
-  await fs.writeFile(tempHtmlPath, html, 'utf8');
-  try {
-    return await dispatchWithNodeScript({
-      payload,
-      scriptName: 'html_to_pdf.js',
-      outputExtension: 'pdf',
-      mimeType: pdfMime,
-      args: ['html-file', tempHtmlPath],
-      onProgress,
-    });
-  } finally {
-    await fs.rm(tempHtmlPath, { force: true });
-  }
 }
 
 async function dispatchExtractText(
@@ -478,9 +372,6 @@ export async function dispatchJob(
   if (payload.tool === 'rotate') {
     return dispatchRotatePdf(payload, onProgress);
   }
-  if (payload.tool === 'pdf-to-image') {
-    return dispatchPdfToImage(payload, onProgress);
-  }
   if (payload.tool === 'pdf-to-word') {
     return dispatchPdfToWord(payload, onProgress);
   }
@@ -489,9 +380,6 @@ export async function dispatchJob(
   }
   if (payload.tool === 'pdf-to-excel') {
     return dispatchPdfToExcel(payload, onProgress);
-  }
-  if (payload.tool === 'html-to-pdf') {
-    return dispatchHtmlToPdf(payload, onProgress);
   }
   if (payload.tool === 'extract') {
     return dispatchExtractText(payload, onProgress);

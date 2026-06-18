@@ -2,8 +2,6 @@ export type CompressionPreset = 'high-quality' | 'balanced' | 'whatsapp';
 export type PageSize = 'A4' | 'Letter' | 'Fit';
 export type SplitMode = 'range' | 'every-n-pages' | 'individual-pages';
 export type RotationAngle = 90 | 180 | 270;
-export type ImageResolution = 72 | 150 | 300;
-export type HtmlSourceType = 'url' | 'html';
 
 export interface ToolOptions {
   outputName: string;
@@ -17,9 +15,6 @@ export interface ToolOptions {
   ocrLanguage: 'en' | 'hi' | 'auto';
   protectWithPassword: boolean;
   password: string;
-  imageResolution: ImageResolution;
-  htmlSourceType: HtmlSourceType;
-  htmlInput: string;
 }
 
 export function createDefaultOptions(toolId?: string): ToolOptions {
@@ -35,9 +30,6 @@ export function createDefaultOptions(toolId?: string): ToolOptions {
     ocrLanguage: 'auto',
     protectWithPassword: false,
     password: '',
-    imageResolution: 150,
-    htmlSourceType: 'url',
-    htmlInput: '',
   };
 
   if (toolId === 'compress') {
@@ -52,10 +44,6 @@ export function createDefaultOptions(toolId?: string): ToolOptions {
     return { ...base, ocrLanguage: 'auto' };
   }
 
-  if (toolId === 'pdf-to-image') {
-    return { ...base, imageResolution: 150, outputName: 'swiftpdf-images' };
-  }
-
   if (toolId === 'pdf-to-word') {
     return { ...base, outputName: 'swiftpdf-document' };
   }
@@ -66,10 +54,6 @@ export function createDefaultOptions(toolId?: string): ToolOptions {
 
   if (toolId === 'pdf-to-excel') {
     return { ...base, outputName: 'swiftpdf-table' };
-  }
-
-  if (toolId === 'html-to-pdf') {
-    return { ...base, outputName: 'swiftpdf-webpage', htmlSourceType: 'url' };
   }
 
   if (toolId === 'delete-pages') {

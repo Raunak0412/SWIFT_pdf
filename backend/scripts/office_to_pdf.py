@@ -7,6 +7,7 @@ import tempfile
 
 
 ALLOWED_EXTENSIONS = {".docx", ".pptx", ".xlsx"}
+OFFICE_BIN = os.environ.get("OFFICE_BIN", "").strip()
 
 
 def emit(payload: dict) -> None:
@@ -14,7 +15,42 @@ def emit(payload: dict) -> None:
 
 
 def resolve_office_binary() -> str | None:
-    return shutil.which("libreoffice") or shutil.which("soffice")
+    if OFFICE_BIN:
+        if os.path.isabs(OFFICE_BIN) and os.path.exists(OFFICE_BIN):
+            return OFFICE_BIN
+
+        resolved = shutil.which(OFFICE_BIN)
+        if resolved:
+            return resolved
+
+    candidates = [
+        "libreoffice",
+        "soffice",
+        "libreoffice.exe",
+        "soffice.exe",
+    ]
+
+    for candidate in candidates:
+        resolved = shutil.which(candidate)
+        if resolved:
+            return resolved
+
+    if os.name == "nt":
+        common_roots = [
+            os.environ.get("PROGRAMFILES", r"C:\Program Files"),
+            os.environ.get("PROGRAMFILES(X86)", r"C:\Program Files (x86)"),
+        ]
+
+        for root in common_roots:
+            for relative in (
+                r"LibreOffice\program\soffice.exe",
+                r"LibreOffice\program\libreoffice.exe",
+            ):
+                candidate = os.path.join(root, relative)
+                if os.path.exists(candidate):
+                    return candidate
+
+    return None
 
 
 def main() -> int:
@@ -38,7 +74,10 @@ def main() -> int:
     if office_binary is None:
         emit(
             {
-                "error": "LibreOffice not found on PATH. Install LibreOffice and expose 'soffice' or 'libreoffice'."
+                "error": (
+                    "LibreOffice not found. Install LibreOffice, add 'soffice' to PATH, "
+                    "or set OFFICE_BIN to the full executable path."
+                )
             }
         )
         return 1
