@@ -64,7 +64,7 @@ export default function Home() {
           </p>
 
           <Link
-            to="/tools/merge"
+            to="/tools/image-to-pdf"
             className="group inline-flex items-center gap-3 rounded-2xl bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
           >
             <UploadCloud className="h-5 w-5" />

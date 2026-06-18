@@ -122,12 +122,9 @@ abstract class BaseStorageAdapter implements StorageAdapter {
   consumeDownload(jobToken: string) {
     const output = this.outputs.get(jobToken);
     if (!output) return null;
-    if (output.downloadConsumed || output.downloadExpiresAt < Date.now()) {
+    if (output.downloadExpiresAt < Date.now()) {
       return null;
     }
-
-    output.downloadConsumed = true;
-    this.outputs.set(jobToken, output);
     return output;
   }
 
