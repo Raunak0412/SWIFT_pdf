@@ -6,13 +6,10 @@ import { runPythonWorker } from './workerRunner';
 import type { JobPayload, OutputRecord, UploadRecord } from '../types';
 
 const pdfMime = 'application/pdf';
-const docxMime = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-const xlsxMime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const zipMime = 'application/zip';
 const txtMime = 'text/plain; charset=utf-8';
 const imageToPdfExtensions = new Set(['.jpg', '.jpeg', '.png', '.heic', '.webp']);
 const pdfExtensions = new Set(['.pdf']);
-const officeExtensions = new Set(['.docx', '.pptx', '.xlsx']);
 const scanInputExtensions = new Set([...pdfExtensions, ...imageToPdfExtensions]);
 
 function sanitizeOutputName(value: unknown) {
@@ -227,75 +224,19 @@ async function dispatchRotatePdf(
   });
 }
 
-async function dispatchPdfToWord(
-  payload: JobPayload,
-  onProgress?: (progress: number) => void
-): Promise<OutputRecord> {
-  const uploads = getRequiredUploads(payload, 1);
-  ensureExtensions(uploads, pdfExtensions, 'pdf-to-word');
-
-  return dispatchWithPythonScript({
-    payload,
-    scriptName: 'pdf_to_word.py',
-    outputExtension: 'docx',
-    mimeType: docxMime,
-    args: [uploads[0].storedPath],
-    onProgress,
-  });
-}
-
-async function dispatchOfficeToPdf(
-  payload: JobPayload,
-  onProgress?: (progress: number) => void
-): Promise<OutputRecord> {
-  const uploads = getRequiredUploads(payload, 1);
-  ensureExtensions(uploads, officeExtensions, 'office-to-pdf');
-
-  return dispatchWithPythonScript({
-    payload,
-    scriptName: 'office_to_pdf.py',
-    outputExtension: 'pdf',
-    mimeType: pdfMime,
-    args: [uploads[0].storedPath],
-    onProgress,
-  });
-}
-
-async function dispatchPdfToExcel(
-  payload: JobPayload,
-  onProgress?: (progress: number) => void
-): Promise<OutputRecord> {
-  const uploads = getRequiredUploads(payload, 1);
-  ensureExtensions(uploads, pdfExtensions, 'pdf-to-excel');
-
-  return dispatchWithPythonScript({
-    payload,
-    scriptName: 'pdf_to_excel.py',
-    outputExtension: 'xlsx',
-    mimeType: xlsxMime,
-    args: [uploads[0].storedPath],
-    onProgress,
-  });
-}
-
 async function dispatchExtractText(
   payload: JobPayload,
   onProgress?: (progress: number) => void
 ): Promise<OutputRecord> {
   const uploads = getRequiredUploads(payload, 1);
-  ensureExtensions(uploads, scanInputExtensions, 'extract');
-
-  const ocrLanguage = String(payload.options.ocrLanguage || 'auto');
-  if (!['auto', 'en', 'hi'].includes(ocrLanguage)) {
-    throw new Error(`Unsupported OCR language: ${ocrLanguage}`);
-  }
+  ensureExtensions(uploads, pdfExtensions, 'extract');
 
   return dispatchWithPythonScript({
     payload,
     scriptName: 'extract_text.py',
     outputExtension: 'txt',
     mimeType: txtMime,
-    args: [ocrLanguage, uploads[0].storedPath],
+    args: [uploads[0].storedPath],
     onProgress,
   });
 }
@@ -371,15 +312,6 @@ export async function dispatchJob(
   }
   if (payload.tool === 'rotate') {
     return dispatchRotatePdf(payload, onProgress);
-  }
-  if (payload.tool === 'pdf-to-word') {
-    return dispatchPdfToWord(payload, onProgress);
-  }
-  if (payload.tool === 'office-to-pdf') {
-    return dispatchOfficeToPdf(payload, onProgress);
-  }
-  if (payload.tool === 'pdf-to-excel') {
-    return dispatchPdfToExcel(payload, onProgress);
   }
   if (payload.tool === 'extract') {
     return dispatchExtractText(payload, onProgress);

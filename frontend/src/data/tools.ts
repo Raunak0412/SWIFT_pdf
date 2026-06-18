@@ -1,8 +1,5 @@
 export const toolCatalog = [
   { id: 'image-to-pdf', name: 'Image to PDF', category: 'convert' },
-  { id: 'pdf-to-word', name: 'PDF to Word', category: 'convert' },
-  { id: 'office-to-pdf', name: 'Office to PDF', category: 'convert' },
-  { id: 'pdf-to-excel', name: 'PDF to Excel', category: 'convert' },
   { id: 'merge', name: 'Merge PDF', category: 'manage' },
   { id: 'split', name: 'Split PDF', category: 'manage' },
   { id: 'compress', name: 'Compress PDF', category: 'manage' },

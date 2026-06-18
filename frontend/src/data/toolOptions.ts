@@ -12,7 +12,6 @@ export interface ToolOptions {
   splitRange: string;
   splitEvery: number;
   rotation: RotationAngle;
-  ocrLanguage: 'en' | 'hi' | 'auto';
   protectWithPassword: boolean;
   password: string;
 }
@@ -27,7 +26,6 @@ export function createDefaultOptions(toolId?: string): ToolOptions {
     splitRange: '1-2',
     splitEvery: 2,
     rotation: 90,
-    ocrLanguage: 'auto',
     protectWithPassword: false,
     password: '',
   };
@@ -41,19 +39,7 @@ export function createDefaultOptions(toolId?: string): ToolOptions {
   }
 
   if (toolId === 'extract') {
-    return { ...base, ocrLanguage: 'auto' };
-  }
-
-  if (toolId === 'pdf-to-word') {
-    return { ...base, outputName: 'swiftpdf-document' };
-  }
-
-  if (toolId === 'office-to-pdf') {
-    return { ...base, outputName: 'swiftpdf-office' };
-  }
-
-  if (toolId === 'pdf-to-excel') {
-    return { ...base, outputName: 'swiftpdf-table' };
+    return { ...base, outputName: 'swiftpdf-text' };
   }
 
   if (toolId === 'delete-pages') {

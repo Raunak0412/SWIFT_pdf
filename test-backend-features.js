@@ -2,6 +2,9 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
+// Base URL for backend API – can be overridden via BACKEND_URL env var.
+const BASE_URL = (process.env.BACKEND_URL || 'https://swift-backend-cjlv.onrender.com').trim().replace(/\/+$/,'');
+
 async function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -40,7 +43,7 @@ async function uploadFile(filePath, mimeType = 'application/pdf') {
   const formData = new FormData();
   formData.append('file', blob, path.basename(filePath));
 
-  const res = await fetch('http://localhost:3000/api/upload', {
+  const res = await fetch(`${BASE_URL}/api/upload`, {
     method: 'POST',
     body: formData
   });
@@ -53,7 +56,7 @@ async function uploadFile(filePath, mimeType = 'application/pdf') {
 }
 
 async function startJob(tool, jobId, options = {}) {
-  const res = await fetch(`http://localhost:3000/api/jobs/${tool}`, {
+  const res = await fetch(`${BASE_URL}/api/jobs/${tool}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
@@ -74,7 +77,7 @@ async function startJob(tool, jobId, options = {}) {
 async function pollJob(jobToken) {
   let attempts = 0;
   while (attempts < 30) {
-    const res = await fetch(`http://localhost:3000/api/jobs/${jobToken}/status`);
+    const res = await fetch(`${BASE_URL}/api/jobs/${jobToken}/status`);
     if (!res.ok) {
       throw new Error(`Status check failed: ${await res.text()}`);
     }

@@ -5,8 +5,6 @@ import {
   Combine,
   FileArchive,
   FileImage,
-  FileSpreadsheet,
-  FileText,
   Focus,
   Lock,
   Scissors,
@@ -24,12 +22,9 @@ const topTools = [
 ];
 
 const moreTools = [
-  { id: 'pdf-to-word', name: 'PDF to Word', icon: FileText, inputMode: 'Files only', accepted: 'PDF only' },
-  { id: 'office-to-pdf', name: 'Office to PDF', icon: FileText, inputMode: 'Files only', accepted: 'DOC, DOCX, PPT, PPTX, XLS, XLSX' },
-  { id: 'pdf-to-excel', name: 'PDF to Excel', icon: FileSpreadsheet, inputMode: 'Files only', accepted: 'PDF only' },
   { id: 'rotate', name: 'Rotate Pages', icon: Settings2, inputMode: 'Files only', accepted: 'PDF only' },
   { id: 'scan', name: 'Scan PDF', icon: Focus, inputMode: 'Files + Camera', accepted: 'PDF, JPG, PNG, HEIC, WebP' },
-  { id: 'extract', name: 'Extract Text', icon: Type, inputMode: 'Files + Camera', accepted: 'PDF, JPG, PNG, HEIC, WebP' },
+  { id: 'extract', name: 'Extract Text', icon: Type, inputMode: 'Files only', accepted: 'PDF only' },
   { id: 'delete-pages', name: 'Delete Pages', icon: Scissors, inputMode: 'Files only', accepted: 'PDF only' },
   { id: 'protect', name: 'Protect PDF', icon: Lock, inputMode: 'Files only', accepted: 'PDF only' },
 ];

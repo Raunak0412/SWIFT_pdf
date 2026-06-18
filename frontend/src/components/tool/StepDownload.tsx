@@ -45,14 +45,18 @@ export default function StepDownload({ toolId, jobToken, onProcessAnother }: Ste
           return;
         }
 
+        // When job reports completion, wait a short moment before showing the final UI
         if (data.state === 'completed' || data.state === 'done' || data.progress >= 100) {
           setPercent(100);
-          setDone(true);
-          setFailed(false);
-          setErrorMessage(null);
-          if (data.returnvalue?.fileName) {
-            document.title = `Ready: ${data.returnvalue.fileName}`;
-          }
+          // Introduce a small buffer so the user sees the full progress bar animation
+          setTimeout(() => {
+            setDone(true);
+            setFailed(false);
+            setErrorMessage(null);
+            if (data.returnvalue?.fileName) {
+              document.title = `Ready: ${data.returnvalue.fileName}`;
+            }
+          }, 1500); // 1.5 seconds pause before showing download button
         }
       } catch (err) {
         console.error('Error polling status:', err);
@@ -79,17 +83,20 @@ export default function StepDownload({ toolId, jobToken, onProcessAnother }: Ste
         setErrorMessage(typeof event.error === 'string' ? event.error : 'Processing failed.');
       }
       if (event.state === 'done') {
-        setPercent(100);
-        setDone(true);
-        setFailed(false);
-        setErrorMessage(null);
+        // Delay UI reveal for smoother experience
+        setTimeout(() => {
+          setPercent(100);
+          setDone(true);
+          setFailed(false);
+          setErrorMessage(null);
+        }, 1500);
       }
     });
 
     void pollStatus();
     const interval = setInterval(() => {
       void pollStatus();
-    }, 1500);
+    }, 2000); // poll a bit slower for smoother UI updates
 
     return () => {
       cancelled = true;
@@ -201,9 +208,10 @@ export default function StepDownload({ toolId, jobToken, onProcessAnother }: Ste
             </button>
           </motion.div>
         ) : (
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }} 
-            animate={{ opacity: 1, scale: 1 }} 
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
             className="flex w-full max-w-sm flex-col items-center"
           >
             <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-success/15">

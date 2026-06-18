@@ -12,7 +12,6 @@ import { apiPath, getNetworkErrorMessage } from '../lib/api';
 const CHUNK_SIZE_BYTES = 1024 * 1024;
 const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.heic']);
 const PDF_EXTENSIONS = new Set(['.pdf']);
-const OFFICE_EXTENSIONS = new Set(['.docx', '.pptx', '.xlsx']);
 
 type ToastTone = 'error' | 'success' | 'info';
 
@@ -37,8 +36,7 @@ function getAllowedExtensions(toolId?: string) {
       'split',
       'compress',
       'rotate',
-      'pdf-to-word',
-      'pdf-to-excel',
+      'extract',
       'delete-pages',
       'protect',
     ].includes(toolId)
@@ -50,11 +48,7 @@ function getAllowedExtensions(toolId?: string) {
     return IMAGE_EXTENSIONS;
   }
 
-  if (toolId === 'office-to-pdf') {
-    return OFFICE_EXTENSIONS;
-  }
-
-  if (toolId === 'extract' || toolId === 'scan') {
+  if (toolId === 'scan') {
     return new Set([...IMAGE_EXTENSIONS, ...PDF_EXTENSIONS]);
   }
 
@@ -82,7 +76,6 @@ function describeExpectedInput(toolId?: string) {
 
   const map: Record<string, string> = {
     'image-to-pdf': `Images only (${formatExtensions(IMAGE_EXTENSIONS)})`,
-    'office-to-pdf': `Office files only (${formatExtensions(OFFICE_EXTENSIONS)})`,
   };
 
   if (toolId && map[toolId]) {
@@ -114,10 +107,6 @@ function normalizeJobOptions(toolId: string | undefined, options: ToolOptions): 
 
   if (toolId === 'delete-pages') {
     normalized.deletePages = options.deletePages.trim();
-  }
-
-  if (toolId === 'extract') {
-    normalized.ocrLanguage = options.ocrLanguage;
   }
 
   if (toolId === 'protect') {

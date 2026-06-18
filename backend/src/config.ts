@@ -17,7 +17,7 @@ export const STORAGE_BACKEND = (process.env.STORAGE_BACKEND || 'local').toLowerC
 
 export const REDIS_URL = process.env.REDIS_URL || '';
 export const BULLMQ_QUEUE_NAME = process.env.BULLMQ_QUEUE_NAME || 'swiftpdf-jobs';
-export const WORKER_CONCURRENCY = Number(process.env.WORKER_CONCURRENCY || 2);
+export const WORKER_CONCURRENCY = Number(process.env.WORKER_CONCURRENCY || 1);
 
 export const R2_ENDPOINT = process.env.R2_ENDPOINT || '';
 export const R2_ACCESS_KEY_ID = process.env.R2_ACCESS_KEY_ID || '';

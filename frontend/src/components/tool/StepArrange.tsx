@@ -178,7 +178,7 @@ export default function StepArrange({
       return 'Split into individual pages';
     }
     if (toolId === 'rotate') return `Rotation: ${options.rotation} degrees`;
-    if (toolId === 'extract') return `OCR language: ${options.ocrLanguage}`;
+    if (toolId === 'rotate') return `Rotation: ${options.rotation} degrees`;
     if (toolId === 'protect') {
       return options.protectWithPassword ? 'Password protection enabled' : 'Password protection off';
     }
@@ -484,20 +484,7 @@ export default function StepArrange({
                 </label>
               )}
 
-              {toolId === 'extract' && (
-                <label className="text-xs font-semibold text-slate-600">
-                  OCR language
-                  <select
-                    value={options.ocrLanguage}
-                    onChange={(event) => updateOption('ocrLanguage', event.target.value as ToolOptions['ocrLanguage'])}
-                    className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-300"
-                  >
-                    <option value="auto">Auto detect</option>
-                    <option value="en">English</option>
-                    <option value="hi">Hindi</option>
-                  </select>
-                </label>
-              )}
+
 
               {toolId === 'protect' && (
                 <>

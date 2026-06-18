@@ -29,12 +29,10 @@ const hubConfig: Record<
   convert: {
     badge: 'Most used',
     title: 'Convert Documents',
-    description: 'Transform files between PDF, image, and Office formats.',
+    description: 'Transform files between PDF and image formats.',
     links: [
       { label: 'Image to PDF', to: '/tools/image-to-pdf', hint: 'JPG, PNG, HEIC, WebP' },
-      { label: 'PDF to Word', to: '/tools/pdf-to-word', hint: 'Editable DOCX for text PDFs' },
-      { label: 'Office to PDF', to: '/tools/office-to-pdf', hint: 'DOCX, PPTX, XLSX conversion' },
-      { label: 'PDF to Excel', to: '/tools/pdf-to-excel', hint: 'Extract table data to XLSX' },
+      { label: 'Extract Text', to: '/tools/extract', hint: 'Pull embedded text from PDFs' },
     ],
   },
   files: {

@@ -1,3 +1,4 @@
+import compression from 'compression';
 import cors from 'cors';
 import express from 'express';
 import { createServer } from 'http';
@@ -30,6 +31,7 @@ export const io = new Server(httpServer, {
   },
 });
 
+app.use(compression());
 app.use(cors());
 app.use(express.json({ limit: '2mb' }));
 
