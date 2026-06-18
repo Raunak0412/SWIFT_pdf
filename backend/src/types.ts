@@ -1,8 +1,5 @@
 export type ToolId =
   | 'image-to-pdf'
-  | 'pdf-to-word'
-  | 'office-to-pdf'
-  | 'pdf-to-excel'
   | 'merge'
   | 'split'
   | 'compress'
